@@ -1,0 +1,300 @@
+/* The original Java Swing frame was a fixed 700x500 window laid out with
+   absolute setBounds() coordinates and no layout manager. We recreate that
+   exact canvas here, then scale the whole canvas responsively so it still
+   works on any screen (mobile included) without changing a single
+   coordinate. */
+
+.stage-wrapper {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  width: 700px;
+  height: 470px;
+  background: #ffffff;
+  flex-shrink: 0;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Scale the fixed 700x500 canvas to fit the viewport */
+.stage {
+  transform: scale(var(--scale, 1));
+}
+
+/* ---------- Panel 1 (purple, left) ---------- */
+.panel1 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 350px;
+  height: 500px;
+  background: rgb(128, 0, 128);
+}
+
+.label-number {
+  position: absolute;
+  left: 78px;
+  top: 20px;
+  width: 300px;
+  height: 100px;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 50px;
+  line-height: 1;
+}
+
+.label-guessing-game {
+  position: absolute;
+  left: 48px;
+  top: 80px;
+  width: 300px;
+  height: 100px;
+  color: #ffffff;
+  font-weight: normal;
+  font-size: 35px;
+}
+
+.hero-image {
+  position: absolute;
+  left: 70px;
+  top: 200px;
+  max-width: 210px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------- Panel 2 (pink, bottom right stats) ---------- */
+.panel2 {
+  position: absolute;
+  left: 351px;
+  top: 370px;
+  width: 350px;
+  height: 130px;
+  background: rgb(255, 150, 134);
+  display: flex;
+  align-items: center;      
+  justify-content: center;
+}
+
+.stat-label {
+  position: absolute;
+  font-weight: bold;
+  font-size: 15px;
+  color: #000000;
+}
+.attempts-label {
+  left: 10px;
+  top: 5px;
+  width: 125px;
+  height: 35px;
+}
+.highscore-label {
+  left: 10px;
+  top: 30px;
+  width: 125px;
+  height: 35px;
+}
+.time-label {
+  left: 10px;
+  top: 55px;
+  width: 160px;
+  height: 35px;
+}
+
+.stat-field {
+  width: 70px;
+  height: 22px;
+  position: absolute;
+  text-align: center;
+  font-weight: bold;
+  font-size: 13px;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  border: 2px inset #c0c0c0;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+.attempts-field {
+  left: 230px;
+  top: 14px;
+  width: 70px;
+  height: 15px;
+}
+.highscore-field {
+  left: 230px;
+  top: 39px;
+  width: 70px;
+  height: 15px;
+}
+.time-field {
+  left: 230px;
+  top: 64px;
+  width: 70px;
+  height: 15px;
+}
+
+/* ---------- Right-hand side, directly on the white frame ---------- */
+.label-guess-title {
+  position: absolute;
+  left: 390px;
+  top: 20px;
+  width: 300px;
+  height: 100px;
+  color: rgb(128, 0, 128);
+  font-weight: bold;
+  font-size: 30px;
+}
+
+.label-range {
+  position: absolute;
+  left: 440px;
+  top: 80px;
+  width: 300px;
+  height: 100px;
+  color: #0000ff;
+  font-size: 20px;
+}
+
+.guess-input {
+  position: absolute;
+  left: 440px;
+  top: 170px;
+  width: 145px;
+  height: 30px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 20px;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  background: rgb(232, 232, 232);
+  border: 2px inset #a0a0a0;
+  box-sizing: border-box;
+}
+.guess-input:disabled {
+  opacity: 1;
+  background: rgb(232, 232, 232);
+}
+
+.btn {
+  position: absolute;
+  font-weight: bold;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  background: rgb(128, 0, 128);
+  color: #ffffff;
+  border: 2px outset rgb(160, 40, 160);
+  cursor: pointer;
+}
+.btn:active {
+  border-style: inset;
+}
+
+.guess-btn {
+  left: 450px;
+  top: 215px;
+  width: 125px;
+  height: 35px;
+  font-size: 20px;
+}
+
+.feedback-label {
+  position: absolute;
+  left: 380px;
+  top: 260px;
+  width: 260px;
+  height: 40px;
+  color: #ff0000;
+  font-size: 18px;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.giveup-btn {
+  left: 390px;
+  top: 310px;
+  width: 125px;
+  height: 35px;
+  font-size: 17px;
+}
+
+.newgame-btn {
+  left: 530px;
+  top: 310px;
+  width: 125px;
+  height: 35px;
+  font-size: 17px;
+}
+
+/* ---------- Modal (mirrors JOptionPane.showMessageDialog styling) ---------- */
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal-box {
+  background: rgb(1, 16, 247);
+  color: #ffffff;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  font-weight: bold;
+  font-size: 13px;
+  padding: 16px 20px;
+  border-radius: 2px;
+  min-width: 300px;
+  max-width: 380px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.modal-text p {
+  margin: 4px 0;
+}
+
+.modal-ok {
+  margin-top: 14px;
+  padding: 4px 18px;
+  font-family: 'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  font-weight: bold;
+  background: #e8e8e8;
+  border: 2px outset #cfcfcf;
+  cursor: pointer;
+}
+.modal-ok:active {
+  border-style: inset;
+}
+
+.modal-titlebar {
+  background: #f0f0f0;
+  color: #000;
+  font-size: 12px;
+  padding: 4px 8px;
+  text-align: left;
+  border-bottom: 1px solid #ccc;
+  margin: -20px -24px 12px -24px;
+}
+
+.stats-content {
+  width: 100%;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+.stats-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.stats-row:last-child {
+  margin-bottom: 0;
+}
